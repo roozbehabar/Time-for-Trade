@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clock Beep • 24h Analog (v2.3)</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="wrap">
+      <div class="digital-top" id="digitalTop">--:--:--</div>
+      <svg class="clock" viewBox="-50 -50 100 100" aria-label="24-hour analog clock" role="img">
+        <defs>
+          <radialGradient id="faceGrad" r="70%">
+            <stop offset="0%" stop-color="#0b1220"/>
+            <stop offset="70%" stop-color="#0b1220"/>
+            <stop offset="100%" stop-color="var(--ring)"/>
+          </radialGradient>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <circle cx="0" cy="0" r="48" fill="url(#faceGrad)" stroke="#1a2330" stroke-width="1.2"/>
+
+        <!-- highlights under ticks -->
+        <g id="sessionsHL" opacity="1" pointer-events="none"></g>
+        <g id="killHL" opacity="1" pointer-events="none"></g>
+
+        <g id="minuteTicks"></g>
+        <g id="majorTicks"></g>
+
+        <g id="labelsMain" font-size="5.2" font-weight="600" text-anchor="middle" fill="var(--fg)">
+          <text x="0" y="-29">00</text>
+          <text x="25.12" y="-14.5">04</text>
+          <text x="25.12" y="19">08</text>
+          <text x="0" y="33">12</text>
+          <text x="-25.12" y="19">16</text>
+          <text x="-25.12" y="-14.5">20</text>
+        </g>
+        <g id="labelsHours" text-anchor="middle"></g>
+
+        <g id="hands" stroke-linecap="round">
+          <g id="hourHand" transform="rotate(0)">
+            <path id="hourShape" d="M 0 3 L -1.7 -16 L 0 -24 L 1.7 -16 Z" fill="var(--fg)"/>
+            <circle cx="0" cy="0" r="1.2" fill="var(--fg)" />
+          </g>
+          <g id="minuteHand" transform="rotate(0)">
+            <path id="minuteGlowPath" d="M 0 6 L -0.9 -27.0 L 0 -39.9 L 0.9 -27.0 Z" fill="var(--neon)" opacity="0.40" filter="url(#glow)"/>
+            <path id="minuteShape" d="M 0 6 L -0.7 -27.0 L 0 -39.9 L 0.7 -27.0 Z" fill="var(--neon)"/>
+          </g>
+          <g id="secondHand" transform="rotate(0)" style="display:none">
+            <line id="secondLine" x1="0" y1="7" x2="0" y2="-43" stroke="#ff3b3b" stroke-width="0.4" />
+          </g>
+        </g>
+
+        <circle cx="0" cy="0" r="0.9" fill="#0b0f14" stroke="#2c3646" stroke-width="1"/>
+      </svg>
+
+      <div class="btns">
+        <button id="toggleTheme" title="تم">Theme</button>
+        <button id="btnSettings" title="تنظیمات">Settings</button>
+      </div>
+
+      <!-- Draggable settings panel -->
+      <div id="settingsPanel" class="settings" style="display:none; left:10px; bottom:10px">
+        <div class="settings-head" id="settingsHead">
+          <span>تنظیمات</span>
+          <button id="btnCloseX" class="x" aria-label="بستن">×</button>
+        </div>
+        <div class="grid">
+          <label><input id="opt_showSeconds" type="checkbox"> نمایش عقربه ثانیه</label>
+          <label><input id="opt_showSessions" type="checkbox" checked> نمایش سشن‌ها</label>
+          <label><input id="opt_showKill" type="checkbox" checked> نمایش کیل‌زون‌ها</label>
+          <label><input id="opt_darkTheme" type="checkbox"> تم روشن</label>
+          <div class="sep"></div>
+          <label>رنگ نئون دقیقه</label><input id="c_neon" type="color" value="#39ff14">
+          <label>رنگ اعداد ساعت</label><input id="c_hourNum" type="color" value="#9fb1c7">
+          <label>اندازه اعداد ساعت (%)</label><input id="s_hourNumScale" type="range" min="10" max="60" value="30">
+          <label>اندازه فونت دیجیتال (px)</label><input id="s_digitalFont" type="number" min="10" max="28" value="16">
+          <div class="sep"></div>
+          <label>طول عقربه ساعت</label><input id="s_hourLen" type="range" min="20" max="30" value="24">
+          <label>پهنا عقربه ساعت</label><input id="s_hourWide" type="range" min="1" max="4" value="1.7">
+          <label>طول عقربه دقیقه</label><input id="s_minLen" type="range" min="35" max="45" value="39.9">
+          <label>پهنا عقربه دقیقه</label><input id="s_minWide" type="range" min="0.4" max="2.0" step="0.1" value="0.7">
+          <label>طول عقربه ثانیه</label><input id="s_secLen" type="range" min="38" max="46" value="43">
+          <label>پهنا عقربه ثانیه</label><input id="s_secWide" type="range" min="0.2" max="1.5" step="0.1" value="0.4">
+        </div>
+        <div class="panel-actions">
+          <button id="btnReset">ریست</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="tz-strip">
+        <button data-tz="America/New_York" class="tzbtn">NY <span class="dtime" id="dNY">--:--</span></button>
+        <button data-tz="Europe/London" class="tzbtn">LON <span class="dtime" id="dLON">--:--</span></button>
+        <button data-tz="Asia/Tehran" class="tzbtn">THR <span class="dtime" id="dTHR">--:--</span></button>
+        <button data-tz="Asia/Tokyo" class="tzbtn">TYO <span class="dtime" id="dTYO">--:--</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

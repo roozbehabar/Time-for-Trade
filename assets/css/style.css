@@ -1,0 +1,30 @@
+:root{ --bg:#0b0f14; --fg:#e6edf3; --muted:#8a95a7; --ring:#121823; --tick:#334155; --neon:#39ff14; --hourNum:#9fb1c7 }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; background:radial-gradient(1200px 800px at 50% 10%, #0e1420, var(--bg)); color:var(--fg); font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial}
+.page{min-height:100vh; display:flex; flex-direction:column; gap:10px}
+.wrap{width:min(92vmin,780px); aspect-ratio:1; position:relative; margin:20px auto 10px}
+.clock{width:100%; height:100%; filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+.digital-top{position:absolute; top:8px; left:8px; font:700 14px/1 ui-sans-serif,system-ui; color:var(--fg); background:rgba(0,0,0,.25); padding:6px 8px; border-radius:10px; border:1px solid #1f2937}
+.btns{position:absolute; right:10px; top:10px; display:flex; gap:6px; z-index:2}
+button{background:#111827; border:1px solid #1f2937; color:var(--fg); padding:.35rem .5rem; border-radius:10px; cursor:pointer}
+button:hover{border-color:#334155}
+
+/* bottom bar */
+.bottom-bar{width:100%; padding:8px 12px; display:flex; justify-content:center}
+.tz-strip{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; max-width:1200px; width:100%}
+.tzbtn{background:#0d1320; border:1px solid #1f2937; color:#e6edf3; border-radius:10px; padding:.25rem .4rem; cursor:pointer; flex:0 1 auto}
+.tzbtn .dtime{display:block; font-weight:700; font-size:var(--digital-size,12px); margin-top:2px}
+
+/* settings panel */
+.settings{position:absolute; background:#0d1320; color:#e6edf3; border:1px solid #1f2937; border-radius:14px; padding:0; box-shadow:0 12px 28px rgba(0,0,0,.35); width:320px; z-index:3}
+.settings-head{display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-bottom:1px solid #1f2937; cursor:move; user-select:none}
+.settings-head .x{background:transparent; border:0; color:#e6edf3; font-size:18px; line-height:1; padding:2px 6px; cursor:pointer}
+.settings .grid{padding:12px; display:grid; grid-template-columns: 1fr 110px; gap:8px; align-items:center}
+.settings .grid label{font:600 11px ui-sans-serif,system-ui; color:#cbd5e1}
+.settings input[type="color"], .settings input[type="number"], .settings input[type="range"]{width:100%; height:28px; border:1px solid #334155; background:#0b1220; color:#e6edf3; border-radius:8px; padding:0 6px}
+.settings input[type="checkbox"]{transform:translateY(1px)}
+.settings .sep{grid-column:1 / -1; border-top:1px dashed #334155; margin:4px 0}
+.panel-actions{display:flex; gap:8px; padding:8px 12px 12px}
+.panel-actions button{flex:1; background:#111827; border:1px solid #1f2937; color:#e6edf3; padding:.45rem .6rem; border-radius:10px; cursor:pointer}
+.panel-actions button:hover{border-color:#334155}
